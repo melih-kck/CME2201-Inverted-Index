@@ -26,3 +26,10 @@ jobs:
           grep -F 'Not found!' results.txt
           java Main benchmark data > benchmark.csv
           test "$(grep -Ec '^(50|80),' benchmark.csv)" -eq 8
+      - name: Run JUnit 5 tests
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 -o junit.jar https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar
+          echo "b016ef6b1c3454d6d7c2c88ce081dabf289699686af6622d6e4e2e1b54b4a2fc  junit.jar" | sha256sum -c -
+          javac -encoding UTF-8 -cp junit.jar -d test-classes *.java tests/*.java
+          java -jar junit.jar execute --class-path test-classes --scan-class-path --fail-if-no-tests

@@ -39,6 +39,21 @@ On this Windows machine, PAF with linear probing and a 50% load threshold built 
 
 [View the CSV](docs/benchmark.csv) for collision counts and lookup timings. Each row reports the run with the median build time out of three. The full BBC corpus and query set are separate from the small example in this repository. Timings depend on the machine and file cache.
 
+## JUnit 5 tests
+
+[IndexTest.java](tests/IndexTest.java) runs separately from the application. Tests cover collisions, deletion, growth and rehashing across all eight policies, plus empty input and term frequencies.
+
+Use JDK 17 and Bash (including Git Bash on Windows). From the repository root, run the following commands in a temporary copy if you want to keep build artifacts out of your working tree.
+
+```bash
+curl -fsSL --retry 3 -o junit.jar https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar
+echo "b016ef6b1c3454d6d7c2c88ce081dabf289699686af6622d6e4e2e1b54b4a2fc  junit.jar" | sha256sum -c -
+javac -encoding UTF-8 -cp junit.jar -d test-classes *.java tests/*.java
+java -jar junit.jar execute --class-path test-classes --scan-class-path --fail-if-no-tests
+```
+
+GitHub Actions runs these tests alongside the existing console checks on pushes and pull requests.
+
 ## Course
 
 CME2201 - Data Structures, Assignment 1
