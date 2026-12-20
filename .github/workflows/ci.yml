@@ -1,0 +1,28 @@
+name: Java checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: javac -encoding UTF-8 *.java
+      - name: Check console results
+        shell: bash
+        run: |
+          java IndexSelfTest
+          printf 'get graph\nremove graph\nget graph\nquit\n' | java Main search data > results.txt
+          grep -F '2-graphs.txt' results.txt
+          grep -F '1-mazes.txt' results.txt
+          grep -F 'Removed.' results.txt
+          grep -F 'Not found!' results.txt
+          java Main benchmark data > benchmark.csv
+          test "$(grep -Ec '^(50|80),' benchmark.csv)" -eq 8

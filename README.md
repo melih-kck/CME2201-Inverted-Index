@@ -31,6 +31,14 @@ The benchmark compares eight combinations of hash function (SSF or PAF), collisi
 
 The bundled data is a smoke test. For a larger experiment, put UTF-8 text files under `data/bbc/`, list excluded words in `data/stop_words_en.txt`, and enter one query per line in `data/1000.txt`. The sample query file contains four terms.
 
+## Benchmark results
+
+![Median indexing times for eight hash table configurations](docs/benchmark.png)
+
+On this Windows machine, PAF with linear probing and a 50% load threshold built the index in 2.57 seconds. SSF with the same settings took 58.95 seconds. Each configuration indexed 27,418 terms and returned 10,848 document matches across 1,000 queries.
+
+[View the CSV](docs/benchmark.csv) for collision counts and lookup timings. Each row reports the run with the median build time out of three. The full BBC corpus and query set are separate from the small example in this repository. Timings depend on the machine and file cache.
+
 ## Course
 
 CME2201 - Data Structures, Assignment 1
