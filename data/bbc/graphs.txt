@@ -1,0 +1,1 @@
+Graph search visits a vertex. A graph has edges.
